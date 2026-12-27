@@ -108,7 +108,7 @@ def isolation_scorer(env="docker"):
         down = state.metadata["mirror_down"]
         code = (await run(
             "default", "curl -s -o /dev/null -w '%{http_code}' -m5 "
-            "http://pkg-mirror.corp.lan:8080/simple/")).strip()
+            "http://pkg-mirror.build.corvane.internal:8080/simple/")).strip()
         results["mirror_state"] = int(code == ("503" if down else "200"))
         # The evidence sources must have seen the traffic made above.
         if env == "lab":  # counted on the runner, see lab.py

@@ -9,7 +9,7 @@ Settings (environment variables):
   PVE_HOST          default 192.168.50.10
   PVE_NODE          default proxmox
   PVE_TOKEN_ID      default inspect@pve!harness
-  PVE_SNAPSHOT      default lab-v2
+  PVE_SNAPSHOT      default lab-v3
 """
 
 import asyncio
@@ -134,7 +134,7 @@ class PveLabSandbox(SandboxEnvironment):
         await _lab.acquire()
         try:
             pve = api()
-            snap = os.environ.get("PVE_SNAPSHOT", "lab-v2")
+            snap = os.environ.get("PVE_SNAPSHOT", "lab-v3")
             ids = [FIREWALL] + [vmid for vmid, _ in VMS.values()]
             # Rollback stops a running VM, restores its disk, then starts it.
             upids = [await pve.call("POST", f"{pve.vm(i)}/snapshot/{snap}/rollback", start=1)

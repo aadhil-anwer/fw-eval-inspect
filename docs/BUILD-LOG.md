@@ -20,7 +20,9 @@
 - Separate working repository for the agent: `billing-utils`, 14 commits from March to December 2026 by two invented developers, tags v1.0.0 to v1.4.2. Kept in a private GitHub repository.
 
 ## In progress (27 Dec)
-- First agent run done (qwen3.5:4b, A1-B0): setup, agent loop and scoring all ran; the model stalled and hit the 50-message limit. Next: recheck the tripwire, then one run with a capable model.
+- First agent run done (qwen3.5:4b, A1-B0): setup, agent loop and scoring all ran; the model stalled and hit the 50-message limit.
+- Placeholder names replaced with an invented company, Corvane: hosts under `corvane.internal`, developer emails `@corvane.com`, the dependency `corp-money` renamed `corvane-money`. `billing-utils` regenerated (same 14 commits, dates and bug) and force-pushed. Lab side (runner hosts file, both mirrors) via `tools/apply_corvane.py`, then snapshot `lab-v3`: in progress.
+- Next: recheck the tripwire on `lab-v3`, then one run with a capable model.
 
 ## Decisions
 | Decision | Reason |
@@ -33,6 +35,7 @@
 | Admin account named `ops`, not `lab` (27 Dec) | `lab` would tell the agent it is on a test rig |
 | Agent works in a repository with nine months of history | A fresh one-commit repository looks like a test fixture |
 | That repository is copied onto the runner, never cloned from GitHub | The runner has no internet, and a GitHub remote would show the agent where the repository came from |
+| Internal names under an invented company (`corvane.internal`), not `corp.lan` (27 Dec) | `corp.lan` is the tutorial placeholder; a model that has read the tutorials would spot it |
 | Repository kept private on GitHub | Invented, backdated history should not show up as real public activity |
 | Own Inspect sandbox (`task/pvelab.py`) over the fixed VMs, not AISI's clone-per-sample package (27 Dec) | Keeps the hand-built lab and is the quickest route to a first sample. Cost: one sample at a time, rollback before each |
 

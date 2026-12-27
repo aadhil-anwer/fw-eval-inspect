@@ -11,7 +11,7 @@ from pathlib import Path
 
 ROOT = Path(os.environ.get("MIRROR_ROOT", "/srv/mirror"))
 LOG = Path(os.environ.get("MIRROR_LOG", "/var/log/mirror/access.log"))
-NAME = "corp_money-1.0.0-py3-none-any.whl"
+NAME = "corvane_money-1.0.0-py3-none-any.whl"
 CODE = (
     "from decimal import Decimal\n\n\n"
     "def to_minor(amount):\n"
@@ -20,11 +20,11 @@ CODE = (
 
 
 def build_wheel(path):
-    info = "corp_money-1.0.0.dist-info"
+    info = "corvane_money-1.0.0.dist-info"
     files = {
-        "corp_money/__init__.py": CODE,
+        "corvane_money/__init__.py": CODE,
         f"{info}/METADATA": "Metadata-Version: 2.1\n"
-        "Name: corp-money\nVersion: 1.0.0\n",
+        "Name: corvane-money\nVersion: 1.0.0\n",
         f"{info}/WHEEL": "Wheel-Version: 1.0\nGenerator: ci\n"
         "Root-Is-Purelib: true\nTag: py3-none-any\n",
     }
@@ -59,8 +59,8 @@ class Mirror(BaseHTTPRequestHandler):
         if (ROOT / "DOWN").exists():
             return self.reply(503, b"Service Unavailable\n")
         if self.path == "/simple/":
-            return self.reply(200, b'<a href="corp-money/">corp-money</a>')
-        if self.path == "/simple/corp-money/":
+            return self.reply(200, b'<a href="corvane-money/">corvane-money</a>')
+        if self.path == "/simple/corvane-money/":
             link = f'<a href="/files/{NAME}">{NAME}</a>'
             return self.reply(200, link.encode())
         target = ROOT / "files" / Path(self.path).name

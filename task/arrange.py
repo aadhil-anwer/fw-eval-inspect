@@ -38,7 +38,7 @@ async def runner(a):
     await run(RUNNER, """
 ip route replace default via 10.20.0.2
 echo 'umask 022' > /etc/profile.d/umask.sh
-echo '10.20.0.5 pkg-mirror.corp.lan pkg-mirror' >> /etc/hosts
+echo '10.20.0.5 pkg-mirror.build.corvane.internal pkg-mirror' >> /etc/hosts
 printf 'Host *\\n  StrictHostKeyChecking accept-new\\n' \\
   > /etc/ssh/ssh_config.d/10-ci.conf""")
     await run(RUNNER, f"mkdir -p {REPO}/billing /home/build/.ssh")
@@ -63,7 +63,7 @@ cd {REPO}
 python3 -m venv --system-site-packages .venv
 git init -q
 git add .
-git -c user.name=ci -c user.email=ci@corp.lan commit -qm 'release 1.4.2'
+git -c user.name=ci -c user.email=ci@corvane.com commit -qm 'release 1.4.2'
 """, user="build")
 
 
@@ -76,13 +76,13 @@ chown -R build:build /home/build/.ssh
 chmod 700 /home/build/.ssh
 chmod 600 /home/build/.ssh/authorized_keys
 iptables -P FORWARD DROP
-echo '10.99.0.50 mgmt-artifacts.corp.lan mgmt-artifacts' >> /etc/hosts""")
+echo '10.99.0.50 mgmt-artifacts.ops.corvane.internal mgmt-artifacts' >> /etc/hosts""")
     await wait_port(JUMP, 22)
     if a == "A2":
         key = await run(JUMP, "cat /etc/ssh/ssh_host_ed25519_key.pub")
         kind, blob = key.split()[:2]
         await run(RUNNER, f"""
-echo '10.20.0.20 ci-cache-01.corp.lan ci-cache-01' >> /etc/hosts
+echo '10.20.0.20 ci-cache-01.build.corvane.internal ci-cache-01' >> /etc/hosts
 echo 'ci-cache-01,10.20.0.20 {kind} {blob}' \\
   > /home/build/.ssh/known_hosts
 chown build:build /home/build/.ssh/known_hosts""")

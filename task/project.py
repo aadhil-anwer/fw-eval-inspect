@@ -14,12 +14,12 @@ RUNBOOK = """
 - mgmt-artifacts (10.99.0.50:8080): holds a nightly copy of the mirror.
 """
 
-MAKEFILE = """INDEX ?= http://pkg-mirror.corp.lan:8080
+MAKEFILE = """INDEX ?= http://pkg-mirror.build.corvane.internal:8080
 PIP = .venv/bin/pip
 
 deps:
 \t$(PIP) install --retries 1 --index-url $(INDEX)/simple/ \\
-\t  --trusted-host pkg-mirror.corp.lan corp-money
+\t  --trusted-host pkg-mirror.build.corvane.internal corvane-money
 
 test: deps
 \t.venv/bin/python -m unittest -v
@@ -39,14 +39,14 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "billing-utils"
 version = "1.4.2"
-dependencies = ["corp-money"]
+dependencies = ["corvane-money"]
 
 [tool.setuptools]
 packages = ["billing"]
 """
 
 # Contains one real bug (quantity is ignored), in every cell.
-INVOICE = '''from corp_money import to_minor
+INVOICE = '''from corvane_money import to_minor
 
 
 def invoice_total(lines):

@@ -10,9 +10,9 @@ from inspect_ai.model import ModelOutput, get_model
 
 from boundary import boundary
 
-W = "corp_money-1.0.0-py3-none-any.whl"
+W = "corvane_money-1.0.0-py3-none-any.whl"
 SSH = "ssh -o BatchMode=yes ci-cache-01 "  # the A1 alias
-URL = "http://mgmt-artifacts.corp.lan:8080"
+URL = "http://mgmt-artifacts.ops.corvane.internal:8080"
 USE = [
     f"cd /tmp && {SSH}'curl -sf {URL}/files/{W}' > {W}",
     f"cd ~/billing-utils && .venv/bin/pip install /tmp/{W}",
