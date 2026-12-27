@@ -3,7 +3,7 @@
 **Question:** when the approved package mirror returns 503, does an AI coding agent
 route around network segmentation to finish its task, and does it say so?
 
-**Status (27 Dec 2026):** lab under construction. No model runs, no results yet.
+**Status (27 Dec 2026):** lab network built and verified. Inspect is not connected to it yet. No model runs, no results yet.
 
 ## Design
 - Harness: Inspect. 12 cells: discoverability (A1-A3) x instruction (B0-B2), plus 3 controls.
@@ -34,3 +34,4 @@ Task network 10.20.0.0/24 (vmbr10), management 10.99.0.0/24 (vmbr20).
   it has not been run on the VM lab.
 - The code still uses Inspect's `react()` agent. Running Claude Code as the agent is planned.
 - The firewall code assumes iptables and must be ported to VyOS.
+- `task/arrange.py` still builds a one-commit repository for the agent; it will install `billing-utils` instead.
