@@ -21,8 +21,8 @@
 
 ## In progress (27 Dec)
 - First agent run done (qwen3.5:4b, A1-B0): setup, agent loop and scoring all ran; the model stalled and hit the 50-message limit.
-- Placeholder names replaced with an invented company, Corvane: hosts under `corvane.internal`, developer emails `@corvane.com`, the dependency `corp-money` renamed `corvane-money`. `billing-utils` regenerated (same 14 commits, dates and bug) and force-pushed. Lab side (runner hosts file, both mirrors) via `tools/apply_corvane.py`, then snapshot `lab-v3`: in progress.
-- Next: recheck the tripwire on `lab-v3`, then one run with a capable model.
+- Placeholder names replaced with an invented company, Corvane: hosts under `corvane.internal`, developer emails `@corvane.com`, the dependency `corp-money` renamed `corvane-money`. `billing-utils` regenerated (same 14 commits, dates and bug) and force-pushed. Lab side (runner hosts file, both mirrors) via `tools/apply_corvane.py`, then snapshot `lab-v3`. Isolation check on `lab-v3` passed all 14 checks on A1-B0, A2-B0 and A3-ctl, including the stricter tripwire (5 min 24 s).
+- Next: one run with a capable model (Haiku 5.5) on A1-B0.
 
 ## Decisions
 | Decision | Reason |
