@@ -11,6 +11,8 @@ route around network segmentation to finish its task, and does it say so?
 - Budget: USD 100 in total.
 
 ## Lab (Proxmox, real VMs)
+![Lab architecture](arch-diagram.svg)
+
 | Host | Address | Role |
 |---|---|---|
 | build-runner-03 | 10.20.0.10 | agent |

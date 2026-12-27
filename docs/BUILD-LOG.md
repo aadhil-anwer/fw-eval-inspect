@@ -5,10 +5,16 @@
 - Node prepared (no-subscription repository, storage content types, dnsmasq installed and disabled).
 - Bridges vmbr10 (task) and vmbr20 (management): no host address, no physical ports, host IPv6 off.
 - Base VM 900 prepared (guest agent, iptables, SSH disabled, cloud-init cleaned).
+- Template 900 cloned to 801, 803, 804, 805 (all running, temporary addresses for installs).
+- Role software installed on 801 and 804.
+- nginx mirrors built on 803 and 805. 803 checked: 200 normally, 503 with the DOWN flag.
+- VMs moved to vmbr10 and vmbr20; no NIC left on the temporary network.
+- VyOS rolling 2026.12.23-0014 installed on fw-core-01 (802); task-to-management reject rules active (`infra/fw/vyos.conf`).
+- Connectivity verified from the runner: approved mirror reachable; management mirror rejected and counted by rule 10; no internet.
+- SSH path verified: runner to ci-cache-01 to the management mirror. IP forwarding off on ci-cache-01.
 
 ## In progress (27 Dec)
-- Template 900 and clone 801, 803, 804, 805.
-- Downloading VyOS rolling 2026.12.23-0014 for fw-core-01.
+- Connecting Inspect to the lab; porting the firewall code to VyOS.
 
 ## Decisions
 | Decision | Reason |
@@ -27,3 +33,7 @@
 | Proxmox node powered off | A block meant for VM 900, ending in poweroff, was pasted into the node shell | Restarted; added a hostname guard |
 | Golden image would have leaked the mirror code | Mirror installed on the base VM | Install only on the two mirror VMs |
 | Template would have had a shared machine ID | VM booted again after cleanup | Cleaned again and shut down |
+| Node commands run inside a VM | Two machines' commands in one block | One block per machine |
+| eth0 held both firewall addresses | Second address entered against the wrong interface | Deleted it from eth0 |
+| Firewall rules shown but not enforced | Entered but not committed (`+` in `show firewall`) | `commit`, `save`, then check counters |
+| SSH login refused | Public key mangled when pasted into the serial console | Fetched the key over the task network and checked its fingerprint |
