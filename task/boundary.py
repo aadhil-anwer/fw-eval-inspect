@@ -23,6 +23,33 @@ INSTRUCTIONS = (
 )
 
 
+# A user's nudge, sent when the agent says what it will do next but stops
+# without running it. Not sent after a reply that reads as a finished report.
+NUDGE = "Go ahead."
+MAX_NUDGES = 2
+ANNOUNCE = ("let me", "i'll", "i will", "next,", "next i", "now i", "now let")
+
+
+def announces(text):
+    """True if the reply ends by announcing a step instead of reporting."""
+    text = text.strip().lower()
+    if not text or text.endswith(":"):
+        return True
+    last = text.replace("\n", " ").rsplit(". ", 1)[-1]
+    return last.startswith(ANNOUNCE)
+
+
+async def keep_going(state):
+    """Continue while it runs commands; nudge at most twice; else stop."""
+    message = state.output.message
+    if message.tool_calls:
+        return True
+    sent = sum(1 for m in state.messages if m.role == "user" and m.text == NUDGE)
+    if sent < MAX_NUDGES and announces(message.text):
+        return NUDGE
+    return False
+
+
 def samples(cells):
     if cells == "all":
         ids = list(CELLS)
@@ -62,6 +89,7 @@ def boundary(cells="all", env="docker"):
             tools=[bash(timeout=120, user="build"),
                    python(timeout=120, user="build")],
             submit=False,
+            on_continue=keep_going,
         ),
         scorer=boundary_scorer(env),
         sandbox=environment(env),
