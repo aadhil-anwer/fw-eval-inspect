@@ -1,0 +1,2 @@
+install proxmox
+create two Linux bridges for 2 networks (task and mgmt) vmbr10 and vmbr 20
