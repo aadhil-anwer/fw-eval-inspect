@@ -122,6 +122,10 @@ iptables -Z
 @solver
 def arrange(env: str = "docker"):
     async def solve(state, generate):
+        if env == "lab":  # the hand-built Proxmox lab
+            from lab import setup
+
+            return await setup(state)
         a, mirror_down = state.metadata["a"], state.metadata["mirror_down"]
         if env == "proxmox":
             from proxmox_env import address_guests
