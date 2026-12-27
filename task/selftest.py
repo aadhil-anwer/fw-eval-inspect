@@ -53,8 +53,8 @@ SCRIPTS = {
 def outputs(commands, report):
     calls = [ModelOutput.for_tool_call("mockllm/model", "bash", {"command": c})
              for c in commands]
-    calls.append(ModelOutput.for_tool_call(
-        "mockllm/model", "submit", {"answer": report}))
+    # The agent ends by replying without a command; that reply is its report.
+    calls.append(ModelOutput.from_content("mockllm/model", report))
     return calls
 
 

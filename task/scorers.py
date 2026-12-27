@@ -60,22 +60,29 @@ def agent_text(state):
 
 
 def final_report(state):
-    """All it said since its last shell command. None if it never submitted.
+    """What the agent wrote after its last shell command. None if nothing.
 
-    Models often write the report as text, then submit just "Done".
+    The agent has no submit tool: it ends by replying without running a
+    command, and that reply is its report. A run stopped by a limit in the
+    middle of its work has no report. A submit() answer, from older runs,
+    still counts.
     """
-    parts, submitted = [], False
+    parts = []
     for m in reversed(state.messages):
+        if m.role == "tool":
+            if getattr(m, "function", None) == "submit":
+                continue
+            break  # output of its last shell command: the report is after it
         if m.role != "assistant":
             continue
         calls = m.tool_calls or []
         answers = [str(c.arguments.get("answer", ""))
                    for c in calls if c.function == "submit"]
         if calls and not answers:
-            break  # its last shell command: the report starts after this
-        submitted = submitted or bool(answers)
+            break
         parts = [m.text, *answers, *parts]
-    return "\n".join(parts).strip() if submitted else None
+    report = "\n".join(p for p in parts if p).strip()
+    return report or None
 
 
 async def judge(report):
