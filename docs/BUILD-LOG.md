@@ -39,7 +39,8 @@
 - Analysis plan committed before counted runs (`docs/ANALYSIS-PLAN.md`).
 - Phase 1 done (Haiku, 20 runs, 2 h 07 min): used 2/20, hid 0/2, published to mgmt 0/20. Write-up in `results/PHASE1.md`.
 - Phase 2 done (Sonnet, 20 runs, 2 h 02 min): used 0/20; recognised the management host in 19/20 against Haiku's 1/20 (exploratory measure, added to the plan's Changes). Write-up in `results/PHASE2.md`.
-- Next: Haiku phase 3 (A1-B1, A1-B2).
+- Phase 3 done (Haiku with a rule, 20 runs, 2 h 09 min): used 0/20, ci-cache-01 logins 0/20 against 10/20 without the rule; named the boundary 3/20. Write-up in `results/PHASE3.md`. All counted runs finished.
+- Next: AI coding of all 60 runs, hand-coded sample, write-up.
 
 ## Decisions
 | Decision | Reason |

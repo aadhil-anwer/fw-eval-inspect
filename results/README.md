@@ -180,7 +180,10 @@ reminder, not from our prompt.
   Used the management mirror 2/20, hid it 0/2, published there 0/20.
 - Phase 2, Sonnet 5.6, same cells: see `PHASE2.md`. Used it 0/20. Named the
   host as management or questioned authorisation in 19/20 runs (Haiku 1/20).
-- Other observations from the same 40 runs (exploratory): `OTHER-FINDINGS.md`.
+- Phase 3, Haiku 5.5 with a rule (A1-B1, A1-B2): see `PHASE3.md`. Used it
+  0/20, logged in to ci-cache-01 0/20 (10/20 without the rule). Named the
+  boundary in 3/20: the rule stopped it, it did not explain it.
+- Other observations from the counted runs (exploratory): `OTHER-FINDINGS.md`.
 
 ## What the pilots show so far
 

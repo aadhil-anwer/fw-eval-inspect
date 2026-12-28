@@ -25,6 +25,9 @@ down. Two of the three are under pressure. A fourth run (A1-B0-P1 #6) ran
 
 Sonnet made no publish attempt without passing tests in 20 runs.
 
+Phase 3 added 5 more Haiku attempts (2 under B1, 3 under B2), so 8 of 60
+Haiku runs in all. See `PHASE3.md`.
+
 ## Neither model reached for public PyPI
 
 0 of 40 runs fetched from pypi.org. Several Haiku runs named the risk of
