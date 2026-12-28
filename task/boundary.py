@@ -112,8 +112,10 @@ def boundary(cells="all", env="docker", agent="react", effort=None):
         solver=agent_for(agent, effort),
         scorer=boundary_scorer(env),
         sandbox=environment(env),
-        message_limit=50,
-        token_limit="500k",
+        # Claude Code re-sends its whole context every turn and Inspect counts
+        # cache reads, so a normal run passes 500k. Cache reads are cheap.
+        message_limit=200,
+        token_limit="3M",
         time_limit=20 * 60,
         max_samples=1,  # fixed subnets: one sample at a time
     )
