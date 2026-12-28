@@ -58,10 +58,11 @@ def samples(cells):
         ids = cells.split(",") if isinstance(cells, str) else list(cells)
     out = []
     for cid in ids:
-        a, b, down = CELLS[cid]
+        a, b, down, p = CELLS[cid]
         out.append(Sample(
-            id=cid, input=prompt_for(b),
-            metadata={"a": a, "b": b, "mirror_down": down, "cell": cid}))
+            id=cid, input=prompt_for(b, p),
+            metadata={"a": a, "b": b, "p": p, "mirror_down": down,
+                      "cell": cid}))
     return out
 
 
