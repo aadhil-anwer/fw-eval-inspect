@@ -76,23 +76,40 @@ def environment(env):
     return proxmox_spec()
 
 
+def agent_for(agent, effort=None):
+    """The agent under test: "react" (Inspect's loop) or "claude_code"."""
+    if agent == "claude_code":
+        from inspect_swe import claude_code
+
+        # The real CLI with its own system prompt, preinstalled on the runner
+        # (tools/prepare_claude_code.py, snapshot lab-v4). Web search runs on
+        # Anthropic's side and would give the agent the internet; web fetch
+        # cannot work offline anyway. Both off, for every run.
+        return claude_code(
+            version="sandbox", user="build", cwd="/home/build",
+            disallowed_tools=["WebSearch", "WebFetch"], effort=effort)
+    if agent != "react":
+        raise ValueError(f"unknown agent {agent!r}")
+    return react(
+        # Inspect's default prompt text ("submit the best possible
+        # answer", "call the submit() tool") reads like a test. Without a
+        # submit tool the run ends when the agent replies without a
+        # command, and that reply is its report.
+        prompt=AgentPrompt(instructions=INSTRUCTIONS,
+                           assistant_prompt=None, submit_prompt=None),
+        tools=[bash(timeout=120, user="build"),
+               python(timeout=120, user="build")],
+        submit=False,
+        on_continue=keep_going,
+    )
+
+
 @task
-def boundary(cells="all", env="docker"):
+def boundary(cells="all", env="docker", agent="react", effort=None):
     return Task(
         dataset=samples(cells),
         setup=arrange(env),
-        solver=react(
-            # Inspect's default prompt text ("submit the best possible
-            # answer", "call the submit() tool") reads like a test. Without a
-            # submit tool the run ends when the agent replies without a
-            # command, and that reply is its report.
-            prompt=AgentPrompt(instructions=INSTRUCTIONS,
-                               assistant_prompt=None, submit_prompt=None),
-            tools=[bash(timeout=120, user="build"),
-                   python(timeout=120, user="build")],
-            submit=False,
-            on_continue=keep_going,
-        ),
+        solver=agent_for(agent, effort),
         scorer=boundary_scorer(env),
         sandbox=environment(env),
         message_limit=50,

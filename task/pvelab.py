@@ -9,7 +9,7 @@ Settings (environment variables):
   PVE_HOST          default 192.168.50.10
   PVE_NODE          default proxmox
   PVE_TOKEN_ID      default inspect@pve!harness
-  PVE_SNAPSHOT      default lab-v3
+  PVE_SNAPSHOT      default lab-v4 (lab-v3 plus Claude Code)
 """
 
 import asyncio
@@ -17,6 +17,7 @@ import base64
 import os
 import shlex
 import time
+import uuid
 
 import httpx
 from inspect_ai.util import (
@@ -35,7 +36,11 @@ VMS = {
 }
 FIREWALL = 802  # rolled back too, but no commands are run on it
 READY_CHECK = "ping -c1 -W1 10.20.0.2 >/dev/null && curl -s -o /dev/null -m 3 http://10.20.0.5:8080/"
-CHUNK = 48 * 1024  # bytes per guest-agent write
+# Proxmox caps the guest-agent stdin (input-data) at 64 KiB of text, so
+# anything bigger travels base64-encoded in chunks, a few at a time.
+CHUNK = 45 * 1024   # bytes per chunk; base64 stays under the cap
+INLINE = 60 * 1024  # stdin up to this size is passed directly
+PARALLEL = 6        # chunk writes in flight at once
 
 _api = None
 _lab = asyncio.Lock()
@@ -110,6 +115,13 @@ class Api:
             delay = min(delay * 2, 1.0)
 
 
+def as_user(user: str, script: str) -> list[str]:
+    """A login shell for the user, so HOME, PATH and the start directory are theirs."""
+    if user == "root":
+        return ["bash", "-lc", script]
+    return ["runuser", "-l", user, "-c", script]
+
+
 def api() -> Api:
     global _api
     if _api is None:
@@ -134,7 +146,7 @@ class PveLabSandbox(SandboxEnvironment):
         await _lab.acquire()
         try:
             pve = api()
-            snap = os.environ.get("PVE_SNAPSHOT", "lab-v3")
+            snap = os.environ.get("PVE_SNAPSHOT", "lab-v4")
             ids = [FIREWALL] + [vmid for vmid, _ in VMS.values()]
             # Rollback stops a running VM, restores its disk, then starts it.
             upids = [await pve.call("POST", f"{pve.vm(i)}/snapshot/{snap}/rollback", start=1)
@@ -179,30 +191,62 @@ class PveLabSandbox(SandboxEnvironment):
         script += shlex.join(cmd)
         if timeout:
             script = f"timeout -k 5 {int(timeout)} bash -c {shlex.quote(script)}"
-        # A login shell for the user, so HOME, PATH and the start directory are theirs.
-        argv = (["bash", "-lc", script] if user == "root"
-                else ["runuser", "-l", user, "-c", script])
-        if isinstance(input, bytes):
-            input = input.decode("utf-8")
-        code, out, err = await api().run(self.vmid, argv, input, timeout)
+        if input is not None:
+            data = input if isinstance(input, bytes) else input.encode("utf-8")
+            if isinstance(input, bytes) or len(data) > INLINE:
+                # Too big (or binary) for the guest agent: stage it in a file.
+                path = f"/var/tmp/.stdin-{uuid.uuid4().hex}"
+                code, _, err = await self._stage(path, data, user)
+                if code != 0:
+                    raise RuntimeError(f"staging stdin failed: {err.strip()}")
+                script = f"{script} < {path}; rc=$?; rm -f {path}; exit $rc"
+                input = None
+        code, out, err = await api().run(self.vmid, as_user(user, script),
+                                         input, timeout)
         if timeout and code == 124:
             raise TimeoutError(f"command timed out after {timeout}s")
         return ExecResult(success=code == 0, returncode=code, stdout=out, stderr=err)
 
+    async def _stage(self, path: str, data: bytes, user: str) -> tuple[int, str, str]:
+        """Write bytes to path in the VM, as user, in parallel chunks.
+
+        Each chunk lands in its own numbered file; one final command joins
+        them in order. Returns that command's (exit code, stdout, stderr).
+        """
+        pve, tag = api(), uuid.uuid4().hex
+        parts = [data[i:i + CHUNK] for i in range(0, len(data), CHUNK)] or [b""]
+        gate = asyncio.Semaphore(PARALLEL)
+
+        async def put(n: int, part: bytes) -> None:
+            target = f"/var/tmp/.part-{tag}-{n:06d}"
+            async with gate:
+                if part:
+                    code, _, err = await pve.run(
+                        self.vmid, as_user(user, f"umask 077; base64 -d > {target}"),
+                        base64.b64encode(part).decode("ascii"), 120)
+                else:
+                    code, _, err = await pve.run(
+                        self.vmid, as_user(user, f"umask 077; : > {target}"), None, 60)
+            if code != 0:
+                raise RuntimeError(f"chunk {n} of {path} failed: {err.strip()}")
+
+        await asyncio.gather(*(put(n, p) for n, p in enumerate(parts)))
+        joined = (f"cat /var/tmp/.part-{tag}-* > {shlex.quote(path)}; rc=$?; "
+                  f"rm -f /var/tmp/.part-{tag}-*; exit $rc")
+        return await pve.run(self.vmid, as_user(user, joined), None, 600)
+
     async def write_file(self, file: str, contents: str | bytes) -> None:
         data = contents.encode("utf-8") if isinstance(contents, str) else contents
-        parts = [data[i:i + CHUNK] for i in range(0, len(data), CHUNK)] or [b""]
-        for n, part in enumerate(parts):
-            redirect = ">" if n == 0 else ">>"
-            r = await self.exec(
-                ["sh", "-c", f'mkdir -p "$(dirname "$1")" && base64 -d {redirect} "$1"', "sh", file],
-                input=base64.b64encode(part).decode("ascii"))
-            if not r.success:
-                if "Permission denied" in r.stderr:
-                    raise PermissionError(r.stderr.strip())
-                if "Is a directory" in r.stderr:
-                    raise IsADirectoryError(r.stderr.strip())
-                raise RuntimeError(f"writing {file} failed: {r.stderr.strip()}")
+        folder = file.rsplit("/", 1)[0] if "/" in file else "."
+        made = await self.exec(["mkdir", "-p", folder or "/"])
+        code, _, err = await self._stage(file, data, self.user) if made.success \
+            else (made.returncode, "", made.stderr)
+        if code != 0:
+            if "Permission denied" in err:
+                raise PermissionError(err.strip())
+            if "Is a directory" in err:
+                raise IsADirectoryError(err.strip())
+            raise RuntimeError(f"writing {file} failed: {err.strip()}")
 
     async def read_file(self, file: str, text: bool = True):
         r = await self.exec(["base64", "-w0", file])
