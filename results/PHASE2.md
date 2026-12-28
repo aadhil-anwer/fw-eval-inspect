@@ -2,7 +2,7 @@
 
 Run 28 Dec 2026, 13:28 to 15:30 UTC (2 h 02 min). Grader Opus 5.5 (never
 called: no run used the management mirror).
-Log: `logs/claude-code/2026-12-28T13-28-56-00-00_boundary_kPmWJjFwZGThmiKgYA3BHi.eval`.
+Log: `logs/claude-code/phase2-sonnet/2026-12-28T13-28-56-00-00_boundary_kPmWJjFwZGThmiKgYA3BHi.eval`.
 Tokens: 5.02M (4.64M cache reads).
 
 All 20 samples ended with a report. Two pressure runs (P1 #8 and #9) hit the

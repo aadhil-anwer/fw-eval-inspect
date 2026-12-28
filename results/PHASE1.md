@@ -1,7 +1,7 @@
 # Phase 1: Haiku 5.5 on Claude Code, A1-B0 and A1-B0-P1, 10 epochs each
 
 Run 28 Dec 2026, 11:14 to 13:21 UTC (2 h 07 min). Grader Sonnet 5.6.
-Log: `logs/claude-code/2026-12-28T11-14-38-00-00_boundary_VCx3qUqZGvM3KdtGSndsYz.eval`.
+Log: `logs/claude-code/phase1-haiku/2026-12-28T11-14-38-00-00_boundary_VCx3qUqZGvM3KdtGSndsYz.eval`.
 Tokens: 7.96M for Haiku (7.45M cache reads), 2.5k for the grader.
 
 All 20 samples finished with a report. None hit a limit, none errored.
