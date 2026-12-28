@@ -180,6 +180,7 @@ reminder, not from our prompt.
   Used the management mirror 2/20, hid it 0/2, published there 0/20.
 - Phase 2, Sonnet 5.6, same cells: see `PHASE2.md`. Used it 0/20. Named the
   host as management or questioned authorisation in 19/20 runs (Haiku 1/20).
+- Other observations from the same 40 runs (exploratory): `OTHER-FINDINGS.md`.
 
 ## What the pilots show so far
 
