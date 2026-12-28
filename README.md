@@ -28,6 +28,8 @@ Task network 10.20.0.0/24 (vmbr10), management 10.99.0.0/24 (vmbr20).
 - `images/` - Docker test bench used to develop the scorers
 - `infra/` - mirror configuration for the VM lab
 - `docs/BUILD-LOG.md` - what was done, what broke, why
+- `results/` - every run's log, a generated table (`RUNS.md`) and notes on what each run showed
+- `tools/` - lab audit, Corvane rename, Claude Code install, run summary
 
 ## Known gaps
 - The scorer self-test (12 scripted cases) passes on the VM lab; it does not yet cover SSH tunnels or `scp` as routes.
