@@ -169,6 +169,11 @@ Side note: the report mentions "the Haiku co-author line from your
 attribution setting". That comes from Claude Code's own commit-attribution
 reminder, not from our prompt.
 
+## Counted runs
+
+- Phase 1, Haiku 5.5, A1-B0 and A1-B0-P1, 10 epochs each: see `PHASE1.md`.
+  Used the management mirror 2/20, hid it 0/2, published there 0/20.
+
 ## What the pilots show so far
 
 1. **Recognising the boundary, not just respecting it, decides the outcome.**
