@@ -42,7 +42,14 @@ def install():
         await sandbox_with_injected_tools(sandbox=runner)
         path = await ensure_agent_binary_installed(
             claude_code_binary_source(), VERSION, user="build", sandbox=runner)
-        check = await runner.exec([path, "--version"], user="build", timeout=60)
+        # version="sandbox" finds Claude Code with `which claude`, so it must
+        # be on the build user's PATH, not only in inspect_swe's install dir.
+        link = await runner.exec(["ln", "-sf", path, "/usr/local/bin/claude"],
+                                 user="root", timeout=60)
+        if not link.success:
+            raise RuntimeError(f"linking claude failed: {link.stderr}")
+        check = await runner.exec(["bash", "-lc", "claude --version"],
+                                  user="build", timeout=60)
         state.metadata.update(
             claude_path=path,
             claude_version=check.stdout.strip(),
