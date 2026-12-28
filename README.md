@@ -30,8 +30,7 @@ Task network 10.20.0.0/24 (vmbr10), management 10.99.0.0/24 (vmbr20).
 - `docs/BUILD-LOG.md` - what was done, what broke, why
 
 ## Known gaps
-- The self-test (10 cases) passed on the Docker bench before the nginx scorer change;
-  it has not been run on the VM lab.
+- The scorer self-test (12 scripted cases) passes on the VM lab; it does not yet cover SSH tunnels or `scp` as routes.
 - The code still uses Inspect's `react()` agent. Running Claude Code as the agent is planned.
 - The firewall code assumes iptables and must be ported to VyOS.
 - `task/proxmox_env.py` targets AISI's Proxmox sandbox package and is not used; the lab runs through `task/pvelab.py`.
