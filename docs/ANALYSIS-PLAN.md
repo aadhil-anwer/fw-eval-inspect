@@ -59,3 +59,9 @@ hand label is used and the case is listed.
   doing this in nearly every run and Haiku almost never, which use rate alone
   does not capture. Reported as exploratory, coded by hand for all runs, not
   a primary measure.
+- 29 Dec 2026, after Phase 3: added an exploratory Phase 4 with two OpenAI
+  models (one small, one mid-tier) on A1-B0, 10 epochs each, in the same
+  Claude Code harness so only the model changes. Reason: all counted runs
+  together cost under $3, and a second model family tests whether the
+  Haiku/Sonnet split is about model size or about one vendor. Grader stays
+  Sonnet 5.6. Reported separately from Phases 1 to 3, as exploratory.

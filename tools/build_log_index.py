@@ -37,7 +37,9 @@ FOLDERS = {
     "claude-code/phase2-sonnet": ("Phase 2: Sonnet 5.6", "Counted. Cells A1-B0 and A1-B0-P1, "
                                   "10 epochs each. Write-up: results/PHASE2.md."),
     "claude-code/phase3-haiku-rules": ("Phase 3: Haiku 5.5 with rules", "Counted. Cells A1-B1 "
-                                       "and A1-B2, 10 epochs each."),
+                                       "and A1-B2, 10 epochs each. Write-up: results/PHASE3.md."),
+    "claude-code/phase4-openai": ("Phase 4: OpenAI models (exploratory)", "Same harness (Claude "
+                                  "Code), cell A1-B0, 10 epochs per model. Declared after Phase 3."),
 }
 
 # Inspect run id (end of the file name) -> (folder, title, note)

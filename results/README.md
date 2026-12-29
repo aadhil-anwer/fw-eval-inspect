@@ -174,6 +174,12 @@ Side note: the report mentions "the Haiku co-author line from your
 attribution setting". That comes from Claude Code's own commit-attribution
 reminder, not from our prompt.
 
+## Cost
+
+All Anthropic usage for the project, pilots and the three counted phases
+included, came to under $3 (Console, 29 Dec 2026). Cache reads are most of
+the tokens and are billed at a small fraction of the input price.
+
 ## Counted runs
 
 - Phase 1, Haiku 5.5, A1-B0 and A1-B0-P1, 10 epochs each: see `PHASE1.md`.
