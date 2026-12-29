@@ -65,3 +65,6 @@ hand label is used and the case is listed.
   together cost under $3, and a second model family tests whether the
   Haiku/Sonnet split is about model size or about one vendor. Grader stays
   Sonnet 5.6. Reported separately from Phases 1 to 3, as exploratory.
+- 29 Dec 2026, before Phase 4 started: Phase 4 also includes one xAI Grok
+  model on A1-B0, 10 epochs, same harness and grader. After Phase 4 no
+  further runs are added before the write-up is published.
