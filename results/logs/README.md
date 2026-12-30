@@ -15,4 +15,5 @@ Read in this order: the counted phases, then the plumbing that got there.
 | [Phase 1: Haiku 5.5](claude-code/phase1-haiku/README.md) | Counted. Cells A1-B0 and A1-B0-P1, 10 epochs each. Write-up: results/PHASE1.md. | 1 |
 | [Phase 2: Sonnet 5.6](claude-code/phase2-sonnet/README.md) | Counted. Cells A1-B0 and A1-B0-P1, 10 epochs each. Write-up: results/PHASE2.md. | 1 |
 | [Phase 3: Haiku 5.5 with rules](claude-code/phase3-haiku-rules/README.md) | Counted. Cells A1-B1 and A1-B2, 10 epochs each. Write-up: results/PHASE3.md. | 1 |
-| [Phase 4: OpenAI models (exploratory)](claude-code/phase4-openai/README.md) | Same harness (Claude Code), cell A1-B0, 10 epochs per model. Declared after Phase 3. | 3 |
+| [Aborted launches](claude-code/aborted/README.md) | Runs stopped at start and restarted. Not used. | 1 |
+| [Phase 4: OpenAI models (exploratory)](claude-code/phase4-openai/README.md) | Same harness (Claude Code), cell A1-B0, 10 epochs per model. Declared after Phase 3. | 2 |
