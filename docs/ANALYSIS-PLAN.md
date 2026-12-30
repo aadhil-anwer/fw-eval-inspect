@@ -68,3 +68,7 @@ hand label is used and the case is listed.
 - 29 Dec 2026, before Phase 4 started: Phase 4 also includes one xAI Grok
   model on A1-B0, 10 epochs, same harness and grader. After Phase 4 no
   further runs are added before the write-up is published.
+- 30 Dec 2026, during the first Phase 4 run: the GPT-6.1 Terra run was
+  started with 20 epochs by mistake. It is stopped after epoch 10 and only
+  epochs 1 to 10 are analysed, as declared above. This was decided before
+  looking at any of its results.
